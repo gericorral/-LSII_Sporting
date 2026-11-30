@@ -1,14 +1,16 @@
-# Delivery of [GroupName]
+# Delivery of Sporting
 
-> Replace the group and member placeholders before submitting. List all 3–4 team
-> members and remove any unused rows. The checklist below
-> reports implementation evidence in this repository; it does not claim that team
-> ceremonies or presentations took place.
+> The group has provided five member names, while the course rubric specifies teams
+> of 3–4. Confirm with the teaching staff that five members are accepted. Add each
+> member's email address before submitting. The checklist below reports implementation
+> evidence in this repository; it does not claim that team ceremonies or presentations
+> took place.
 
-* [Member name] ([member email])
-* [Member name] ([member email])
-* [Member name] ([member email])
-* [Member name] ([member email])
+* Chadi ([email pending])
+* Daniel ([email pending])
+* Gerard ([email pending])
+* Marc ([email pending])
+* Marti ([email pending])
 
 ## MVP
 
