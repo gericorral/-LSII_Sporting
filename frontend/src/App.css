@@ -23,11 +23,30 @@
 
 .App-logo {
   height: auto;
-  pointer-events: none;
   position: absolute;
   left: 2rem;
   top: 1.25rem;
   width: 112px;
+}
+
+/* The logo links back to the catalog home page. */
+.App-logo-link .App-logo {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.App-logo-link:hover .App-logo {
+  opacity: 0.85;
+}
+
+.App-logo-link:focus-visible {
+  outline: none;
+}
+
+.App-logo-link:focus-visible .App-logo {
+  border-radius: 0.5rem;
+  outline: 2px solid #3ea6ff;
+  outline-offset: 4px;
 }
 
 .App-header {
@@ -170,9 +189,11 @@ main:focus {
 }
 
 .catalog-toolbar {
-  align-items: center;
+  align-items: flex-end;
   border-bottom: 1px solid #272727;
   display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
   justify-content: space-between;
   min-height: 3rem;
   padding-bottom: 1rem;
@@ -207,7 +228,7 @@ main:focus {
   border-radius: 999px 0 0 999px;
   color: var(--text);
   font: inherit;
-  min-width: min(45vw, 24rem);
+  min-width: min(40vw, 18rem);
   padding: 0.55rem 0.8rem;
 }
 
@@ -228,8 +249,21 @@ main:focus {
 .catalog-actions {
   align-items: center;
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   justify-content: flex-end;
+  margin-left: auto;
+}
+
+/* Keep each action on one line; when space runs out the whole menu wraps instead of squeezing labels. */
+.catalog-actions > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.catalog-actions .catalog-profile-link {
+  border-right: 1px solid var(--border);
+  padding-right: 1rem;
 }
 
 .catalog-actions button {
@@ -1185,4 +1219,73 @@ main:focus {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Dark cards keep light text in both themes; inheriting the light-theme text colour made headings unreadable. */
+.registration-panel,
+.profile-panel,
+.analytics-panel,
+.video-rating {
+  color: #f1f5ff;
+}
+
+.registration-panel p,
+.profile-panel p,
+.analytics-card dd {
+  color: #dbe3f4;
+}
+
+/* Comment and profile actions share the pill style used by the other video controls. */
+.comment-form button,
+.comment-actions button,
+.profile-details button {
+  background: #272727;
+  border: 1px solid #444;
+  border-radius: 999px;
+  color: #f1f1f1;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.95rem;
+}
+
+.comment-form button:hover:not(:disabled),
+.comment-actions button:hover,
+.profile-details button:hover:not(:disabled) {
+  background: #3f3f3f;
+}
+
+.comment-form button:disabled,
+.profile-details button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.comment-actions button[aria-pressed='true'] {
+  border-color: #3ea6ff;
+}
+
+.reply-form {
+  margin-top: 0.75rem;
+}
+
+.comment-form small {
+  color: var(--muted-text);
+}
+
+/* User-provided text without spaces must wrap instead of widening the page. */
+.catalog-toolbar h2,
+.video-detail h2,
+.video-detail p,
+.comment p,
+.profile-panel h2,
+.profile-details,
+.analytics-card h3 {
+  overflow-wrap: anywhere;
 }

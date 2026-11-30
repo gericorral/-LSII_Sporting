@@ -3,6 +3,7 @@ import axios from 'axios';
 import { getEnv } from '../utils/Env';
 import { useTranslation } from 'react-i18next';
 import { toSafeId } from '../utils/safeId';
+import { translateServerMessage } from '../utils/serverMessages';
 
 const MAX_DISPLAY_NAME_LENGTH = 50;
 
@@ -20,11 +21,12 @@ export type Profile = {
 type ProfilePageProps = {
   userId?: string;
   editable: boolean;
+  currentUserId?: string;
   onProfileUpdated?: (displayName: string | null, avatarPath: string | null) => void;
   onBack: () => void;
 };
 
-export default function ProfilePage({ userId, editable, onProfileUpdated, onBack }: ProfilePageProps) {
+export default function ProfilePage({ userId, editable, currentUserId, onProfileUpdated, onBack }: ProfilePageProps) {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [form, setForm] = useState<Profile>({
@@ -61,7 +63,7 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
         setMessage('');
       })
       .catch(() => setMessage(t('profile.loadError')));
-    if (safeUserId) {
+    if (safeUserId && currentUserId && currentUserId !== safeUserId) {
       axios
         .get<{ subscribed: boolean }>(`${getEnv().API_BASE_URL}/profiles/${safeUserId}/subscription`, {
           withCredentials: true,
@@ -69,7 +71,7 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
         .then((response) => setSubscribed(response.data.subscribed))
         .catch(() => undefined);
     }
-  }, [editable, onProfileUpdated, t, userId]);
+  }, [currentUserId, editable, onProfileUpdated, t, userId]);
 
   const changeSubscription = async () => {
     const safeUserId = toSafeId(userId);
@@ -83,8 +85,10 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
       });
       setSubscribed(response.data.subscribed);
     } catch (error: unknown) {
-      if (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) {
-        setMessage(error.response.data.message);
+      if (axios.isAxiosError<{ message?: string }>(error) && error.response?.status === 401) {
+        setMessage(t('profile.loginSubscribe'));
+      } else if (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) {
+        setMessage(translateServerMessage(error.response.data.message));
       } else {
         setMessage(t('profile.updateSubscriptionError'));
       }
@@ -117,8 +121,10 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
     } catch (error: unknown) {
       if (axios.isAxiosError<{ message?: string }>(error)) {
         setMessage(
-          error.response?.data?.message ||
+          translateServerMessage(
+            error.response?.data?.message,
             t('profile.saveErrorStatus', { status: error.response?.status || 'network error' })
+          )
         );
       } else {
         setMessage(t('profile.saveError'));
@@ -220,7 +226,7 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
         </form>
       ) : (
         <div className="profile-details">
-          {userId && (
+          {userId && currentUserId && currentUserId !== profile.userId && (
             <button type="button" onClick={changeSubscription} disabled={subscriptionSaving}>
               {subscriptionSaving
                 ? t('profile.updating')
@@ -229,6 +235,7 @@ export default function ProfilePage({ userId, editable, onProfileUpdated, onBack
                   : t('profile.subscribe')}
             </button>
           )}
+          {userId && !currentUserId && <p>{t('profile.loginSubscribe')}</p>}
           {message && (
             <p role="status" aria-live="polite">
               {message}

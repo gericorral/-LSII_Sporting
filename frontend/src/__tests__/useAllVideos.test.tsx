@@ -43,7 +43,7 @@ describe('useAllVideos', () => {
 
     render(<Harness />);
 
-    await waitFor(() => expect(screen.getByText('Error fetching videos: Network error')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Unable to load the videos. Please try again.')).toBeInTheDocument());
   });
 
   it('keeps an empty catalog for a non-success response', async () => {
@@ -113,7 +113,7 @@ describe('useAllVideos', () => {
     await waitFor(() => expect(screen.getByText('more')).toBeInTheDocument());
     await act(async () => screen.getByRole('button', { name: 'load more' }).click());
 
-    await waitFor(() => expect(screen.getByText('Error fetching more videos: Search failed')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Unable to load more videos. Please try again.')).toBeInTheDocument());
   });
 
   it('does not request another page when pagination is unavailable', async () => {

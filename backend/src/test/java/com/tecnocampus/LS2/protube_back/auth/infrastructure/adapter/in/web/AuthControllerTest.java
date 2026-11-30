@@ -123,6 +123,7 @@ class AuthControllerTest {
                 Arguments.of(new AuthController.RegistrationRequest("user@example.com", "player_1", null), "password"),
                 Arguments.of(new AuthController.RegistrationRequest("user@example.com", "player_1", "short"), "password"),
                 Arguments.of(new AuthController.RegistrationRequest("user@example.com", "player_1", "x".repeat(73)), "password"),
+                Arguments.of(new AuthController.RegistrationRequest("user@example.com", "player_1", "        "), "password"),
                 Arguments.of(new AuthController.RegistrationRequest("x".repeat(321) + "@example.com", "player_1", "secret123"), "email"),
                 Arguments.of(new AuthController.RegistrationRequest("a".repeat(100_000) + "@b".repeat(100_000), "player_1", "secret123"), "email")
         );

@@ -73,14 +73,38 @@ public class ProfileController {
                 return Map.of("field", "description", "message", "Description must be at most 2000 characters.");
             if (website != null && website.length() > 500)
                 return Map.of("field", "website", "message", "Website must be at most 500 characters.");
+            if (!isBlank(website) && !isHttpUrl(website))
+                return Map.of("field", "website", "message", "Website must be an http or https URL.");
+            if (!isBlank(avatarPath) && !isHttpUrl(avatarPath) && !avatarPath.trim().startsWith("/media/"))
+                return Map.of("field", "avatarPath", "message", "Avatar URL must be an http or https URL.");
             if (location != null && location.length() > 200)
                 return Map.of("field", "location", "message", "Location must be at most 200 characters.");
             return null;
         }
 
         ProfileUseCase.ProfileUpdate toUpdate() {
-            return new ProfileUseCase.ProfileUpdate(displayName, description, avatarPath, website, location,
+            return new ProfileUseCase.ProfileUpdate(blankToNull(displayName), blankToNull(description),
+                    blankToNull(avatarPath), blankToNull(website), blankToNull(location),
                     publicProfile == null || publicProfile);
+        }
+
+        private static boolean isBlank(String value) {
+            return value == null || value.isBlank();
+        }
+
+        private static String blankToNull(String value) {
+            return isBlank(value) ? null : value.trim();
+        }
+
+        private static boolean isHttpUrl(String value) {
+            try {
+                java.net.URI uri = new java.net.URI(value.trim());
+                String scheme = uri.getScheme();
+                return uri.getHost() != null
+                        && ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme));
+            } catch (java.net.URISyntaxException exception) {
+                return false;
+            }
         }
     }
 

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
 import { getEnv } from './utils/Env';
 import { toSafeId } from './utils/safeId';
+import i18n from './i18n';
 
 export type Comment = {
   id: string;
@@ -50,9 +51,9 @@ export function useComments(videoId: string) {
         setHasNext(response.data.hasNext);
         setNextPage(page + 1);
         setLoading('success');
-      } catch (error: unknown) {
+      } catch {
         setLoading('error');
-        setMessage('Error fetching comments: ' + (error as AxiosError).message);
+        setMessage(i18n.t('errors.fetchComments'));
       }
     },
     [videoId]

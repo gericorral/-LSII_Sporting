@@ -28,21 +28,21 @@ public class JdbcVideoPublicationAdapter implements VideoPublicationPort {
     public VideoSummary publish(String id, String title, String description, UUID ownerId, VideoFile video,
                                 UploadVideoUseCase.ThumbnailFile thumbnail) {
         UUID videoId = UUID.fromString(id);
-        fileStorage.publish(id, title, description, ownerId, video, thumbnail);
+        VideoSummary stored = fileStorage.publish(id, title, description, ownerId, video, thumbnail);
         String thumbnailExtension = thumbnailExtension(thumbnail.contentType());
         try {
             jdbcTemplate.update("""
                     INSERT INTO videos (id, owner_id, title, description, slug, source_type,
-                                        status, visibility, published_at)
-                    VALUES (?, ?, ?, ?, ?, 'USER_UPLOAD', 'PUBLISHED', 'PUBLIC', CURRENT_TIMESTAMP)
-                    """, videoId, ownerId, title, description, id);
+                                        status, visibility, duration_seconds, published_at)
+                    VALUES (?, ?, ?, ?, ?, 'USER_UPLOAD', 'PUBLISHED', 'PUBLIC', ?, CURRENT_TIMESTAMP)
+                    """, videoId, ownerId, title, description, id, stored == null ? null : stored.duration());
             jdbcTemplate.update("""
                     INSERT INTO video_assets (id, video_id, asset_type, storage_provider, storage_key, mime_type)
                     VALUES (?, ?, 'VIDEO', 'LOCAL', ?, 'video/mp4'),
                            (?, ?, 'THUMBNAIL', 'LOCAL', ?, ?)
                     """, UUID.randomUUID(), videoId, id + ".mp4",
                     UUID.randomUUID(), videoId, id + "." + thumbnailExtension, thumbnail.contentType());
-            return new VideoSummary(id, title, description, null,
+            return new VideoSummary(id, title, description, stored == null ? null : stored.duration(),
                     "/media/" + id + "." + thumbnailExtension, "/media/" + id + ".mp4",
                     ownerId, java.util.List.of(), "");
         } catch (RuntimeException exception) {

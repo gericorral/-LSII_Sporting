@@ -64,7 +64,7 @@ describe('RegistrationForm', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret123' } });
     fireEvent.click(screen.getByRole('button', { name: 'Create my account' }));
 
-    await waitFor(() => expect(screen.getByText('Email is already registered')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('This email address is already registered.')).toBeInTheDocument());
   });
 
   it('shows a server error for an unexpected API response', async () => {
@@ -89,5 +89,21 @@ describe('RegistrationForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create my account' }));
 
     await waitFor(() => expect(screen.getByText('Registration failed. Please try again.')).toBeInTheDocument());
+  });
+
+  it('translates field validation errors returned by the API and links to the login page', async () => {
+    mockedAxios.isAxiosError.mockReturnValue(true);
+    mockedAxios.post.mockRejectedValue({
+      response: { status: 400, data: { field: 'password', message: 'Password cannot contain only spaces.' } },
+      isAxiosError: true,
+    });
+    render(<RegistrationForm onRegistered={jest.fn()} />);
+    expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '#login');
+    fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'user@example.com' } });
+    fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'player_1' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: '        ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create my account' }));
+
+    expect(await screen.findByText('Password cannot contain only spaces.')).toBeInTheDocument();
   });
 });

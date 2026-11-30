@@ -599,6 +599,31 @@ teclat. També es respecta `prefers-reduced-motion` per evitar animacions que pu
 dificultar la lectura o la interacció. Aquestes millores són de presentació i
 semàntica del frontend; no modifiquen els ports ni els contractes de l'API.
 
+### Correccions de la revisió QA
+
+Una revisió exploratòria de l'aplicació en marxa va detectar errors que els tests no
+cobrien. Els favorits, les subscripcions i el mode fosc retornaven un error 500 perquè
+Flyway marca com a aplicada la migració V1 quan la base de dades ja existia
+(`baseline-version=1`); la nova migració `V11` crea aquestes taules de manera
+idempotent, igual que `V4` va fer amb `auth_accounts`. La lliçó és que les migracions
+aplicades no es modifiquen mai: es corregeixen amb una migració nova.
+
+El retorn de Google OAuth accepta una llista d'orígens de frontend i tria el que coincideix
+amb l'origen per on ha arribat el callback (port 80 amb Nginx o port 8080 servit pel
+backend), sense confiar mai en hosts no configurats. La pujada de vídeos valida el
+contingut real dels fitxers (la capsa `ftyp` dels MP4 i les signatures de JPEG, PNG,
+GIF i WebP) i llegeix la durada de la capsa `moov/mvhd`, de manera que el catàleg ja
+no mostra vídeos sense durada. El registre rebutja contrasenyes formades només per
+espais, el perfil només admet URL http o https i les valoracions decimals es rebutgen
+en lloc de truncar-se.
+
+Al frontend, els missatges de l'API es tradueixen amb una taula de correspondències,
+l'atribut `lang` del document segueix l'idioma triat i els errors de subscripció ja no
+diuen que cal iniciar sessió quan el problema és del servidor. També s'han corregit el
+contrast dels panells foscos, l'estil dels botons de comentaris i perfil, el desbordament
+de textos llargs sense espais, el botó de subscripció al propi perfil i la ruta
+`#profile` sense sessió.
+
 | Data | Canvi funcional | Què cal entendre |
 |---|---|---|
 | 17/10/2026 | Es crea la guia i s'estableix que s'ha de mantenir després de cada canvi de codi. | L'examen avalua la comprensió del funcionament i de les decisions, no la memorització de línies. |
@@ -667,8 +692,17 @@ semàntica del frontend; no modifiquen els ports ni els contractes de l'API.
 | 26/11/2026 | S'aclareixen els patrons de validació del registre. | Les constants `EMAIL_PATTERN` i `USERNAME_PATTERN` identifiquen explícitament els patrons del `RegistrationRequest`, evitant que els noms de constants i camps del record siguin confosos per les eines d'anàlisi. |
 | 26/11/2026 | S'amplien les proves de regressió per augmentar la cobertura de línies i branques. | Els tests backend cobreixen la publicació de fitxers i la neteja després d'errors, les variants de miniatura, la lectura i actualització de metadades i el mapatge JDBC de subscripcions. Els tests frontend comproven errors d'API, respostes asíncrones obsoletes, validacions de pujada, preferències d'idioma i interaccions de comentaris i perfil. Per a l'examen, cal distingir cobertura de línies de cobertura de condicions: els casos de prova han de verificar sortides i efectes observables, no limitar-se a executar el codi. |
 | 28/11/2026 | Es corregeix la pujada de vídeos als tests E2E en una màquina neta. | El volum de `video-store/` pot ser creat per Docker com a directori de root quan encara no existeix al checkout. L'entrypoint del backend n'ajusta el propietari abans d'iniciar Java com a usuari no privilegiat `app`; així el contenidor pot publicar els fitxers sense executar l'aplicació com a root. |
+| 30/11/2026 | Es corregeixen els errors trobats en una revisió QA exploratòria. | Les migracions aplicades no es modifiquen; `V11` restaura taules que no existien en bases antigues. La validació de fitxers ha de mirar el contingut i no només el tipus MIME declarat, i els missatges del servidor s'han de traduir al client per no barrejar idiomes. |
+| 30/11/2026 | Es reorganitza la capçalera del catàleg amb sessió iniciada. | Amb flexbox, cada acció del menú manté el text en una línia (`white-space: nowrap`) i el contenidor fa `flex-wrap`, de manera que quan no hi cap tot el menú baixa a una segona fila en lloc de comprimir les etiquetes. |
+| 30/11/2026 | El logo de ProTube torna a la pàgina d'inici. | El logo és un enllaç a `#`; la navegació per hash del frontend detecta el canvi i mostra el catàleg. L'enllaç té estat de focus visible per a teclat i el text alternatiu "ProTube home" com a nom accessible. |
+| 30/11/2026 | Es corregeixen el CI E2E i el quality gate de SonarCloud. | Quan el backend comença a validar el contingut dels fitxers, les proves E2E també han d'enviar un MP4 i un PNG reals (generats en memòria). La redirecció OAuth no ha d'incloure dades de la petició ni del proveïdor: només orígens configurats triats pel port i missatges fixos, per evitar redireccions obertes. Els catàlegs de traduccions es repeteixen per idioma i s'exclouen de la detecció de duplicats. |
 
 ## 8. Temes pendents
+
+- Esborrar vídeos i comentaris propis (ara no hi ha endpoint ni control a la interfície).
+- Limitar els intents d'inici de sessió i evitar que les visualitzacions es puguin inflar.
+- Cerca per paraules no consecutives, etiquetes i categoria al formulari de pujada.
+- Corregir les durades de les dades inicials generades pel `videoGrabber`.
 
 - Protecció de rutes i autorització per recurs.
 - Persistència relacional dels vídeos pujats segons NFR-01.

@@ -96,4 +96,42 @@ class ProfileControllerTest {
         assertEquals(false, new ProfileController.ProfileRequest(null, null, null, null, null, false)
                 .toUpdate().publicProfile());
     }
+
+    @Test
+    void rejectsNonHttpWebsiteAndAvatarUrls() {
+        when(session.currentUserId()).thenReturn(userId);
+
+        var website = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                null, null, null, "javascript:alert(1)", null, true));
+        var relativeWebsite = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                null, null, null, "example.com", null, true));
+        var malformedWebsite = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                null, null, null, "https://exa mple.com", null, true));
+        var avatar = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                null, null, "not a url", null, null, true));
+
+        assertEquals(400, website.getStatusCode().value());
+        assertEquals(400, relativeWebsite.getStatusCode().value());
+        assertEquals(400, malformedWebsite.getStatusCode().value());
+        assertEquals(400, avatar.getStatusCode().value());
+        verifyNoInteractions(profileUseCase);
+    }
+
+    @Test
+    void acceptsHttpUrlsAndMediaAvatarsAndNormalisesBlankFields() {
+        when(session.currentUserId()).thenReturn(userId);
+        when(profileUseCase.update(eq(userId), any())).thenReturn(profile);
+
+        var response = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                "   ", " ", "/media/avatar.png", " HTTPS://example.com/me ", "", null));
+        var httpAvatar = controller.updateOwnProfile(new ProfileController.ProfileRequest(
+                "Player", null, "http://cdn.example.com/a.png", "http://example.com", "Girona", false));
+
+        assertEquals(200, response.getStatusCode().value());
+        assertEquals(200, httpAvatar.getStatusCode().value());
+        verify(profileUseCase).update(userId, new ProfileUseCase.ProfileUpdate(
+                null, null, "/media/avatar.png", "HTTPS://example.com/me", null, true));
+        verify(profileUseCase).update(userId, new ProfileUseCase.ProfileUpdate(
+                "Player", null, "http://cdn.example.com/a.png", "http://example.com", "Girona", false));
+    }
 }

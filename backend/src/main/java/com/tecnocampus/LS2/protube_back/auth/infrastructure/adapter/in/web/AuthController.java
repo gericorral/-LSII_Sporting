@@ -129,6 +129,9 @@ public class AuthController {
             if (password == null || password.length() < 8 || password.length() > 72) {
                 return Map.of("field", "password", "message", "Password must contain 8-72 characters.");
             }
+            if (password.isBlank()) {
+                return Map.of("field", "password", "message", "Password cannot contain only spaces.");
+            }
             return null;
         }
     }

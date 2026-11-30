@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import axios from 'axios';
 import { getEnv } from '../utils/Env';
 import { useTranslation } from 'react-i18next';
+import { translateServerMessage } from '../utils/serverMessages';
 
 type UploadFormProps = {
   onUploaded: () => void;
@@ -47,7 +48,7 @@ export default function UploadForm({ onUploaded }: UploadFormProps) {
       onUploaded();
     } catch (uploadError: unknown) {
       if (axios.isAxiosError<{ message?: string }>(uploadError)) {
-        setError(uploadError.response?.data?.message || t('upload.failed'));
+        setError(translateServerMessage(uploadError.response?.data?.message, t('upload.failed')));
       } else {
         setError(t('upload.failed'));
       }
