@@ -164,6 +164,18 @@ describe('App routes', () => {
     expect(screen.getByRole('heading', { name: 'Travel' })).toBeInTheDocument();
   });
 
+  it('returns to the catalog home page from the logo', async () => {
+    window.location.hash = '#upload';
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Fake login' })).toBeInTheDocument();
+
+    const logoLink = screen.getByRole('link', { name: 'ProTube home' });
+    expect(logoLink).toHaveAttribute('href', '#');
+    fireEvent.click(logoLink);
+
+    expect(await screen.findByRole('heading', { name: 'Available videos' })).toBeInTheDocument();
+  });
+
   it('redirects unauthenticated upload access to login', () => {
     window.location.hash = '#upload';
     render(<App />);

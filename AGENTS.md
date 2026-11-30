@@ -473,6 +473,8 @@ content in this file.
   keeping the token itself scoped to the scan step; this preserves optional scans
   while ensuring configured CI secrets can enable analysis. Uses the approved
   `prompts/42-configure-sonarcloud-quality.md`.
+- 2026-11-30: Made the ProTube header logo a link back to the catalog home page with
+  hover and keyboard-focus states, covered by an App route test. Documented in the study guide.
 - 2026-11-30: Reorganized the authenticated catalog header with the approved
   `prompts/43-fix-qa-review-defects.md`; menu items no longer wrap their labels and the
   whole menu moves to its own row when space runs out. Documented in the study guide.

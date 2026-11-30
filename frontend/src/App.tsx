@@ -30,7 +30,9 @@ function App() {
         <a className="skip-link" href="#main-content">
           {t('skipToContent')}
         </a>
-        <img src="/protube-logo-removebg-preview.png" className="App-logo" alt={t('appLogo')} />
+        <a className="App-logo-link" href="#">
+          <img src="/protube-logo-removebg-preview.png" className="App-logo" alt={t('appLogo')} />
+        </a>
         <LanguageSelector />
       </header>
       <main id="main-content" tabIndex={-1}>

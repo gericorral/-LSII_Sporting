@@ -23,11 +23,30 @@
 
 .App-logo {
   height: auto;
-  pointer-events: none;
   position: absolute;
   left: 2rem;
   top: 1.25rem;
   width: 112px;
+}
+
+/* The logo links back to the catalog home page. */
+.App-logo-link .App-logo {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.App-logo-link:hover .App-logo {
+  opacity: 0.85;
+}
+
+.App-logo-link:focus-visible {
+  outline: none;
+}
+
+.App-logo-link:focus-visible .App-logo {
+  border-radius: 0.5rem;
+  outline: 2px solid #3ea6ff;
+  outline-offset: 4px;
 }
 
 .App-header {

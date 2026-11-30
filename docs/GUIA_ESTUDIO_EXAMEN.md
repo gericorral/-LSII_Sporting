@@ -694,6 +694,7 @@ de textos llargs sense espais, el botó de subscripció al propi perfil i la rut
 | 28/11/2026 | Es corregeix la pujada de vídeos als tests E2E en una màquina neta. | El volum de `video-store/` pot ser creat per Docker com a directori de root quan encara no existeix al checkout. L'entrypoint del backend n'ajusta el propietari abans d'iniciar Java com a usuari no privilegiat `app`; així el contenidor pot publicar els fitxers sense executar l'aplicació com a root. |
 | 30/11/2026 | Es corregeixen els errors trobats en una revisió QA exploratòria. | Les migracions aplicades no es modifiquen; `V11` restaura taules que no existien en bases antigues. La validació de fitxers ha de mirar el contingut i no només el tipus MIME declarat, i els missatges del servidor s'han de traduir al client per no barrejar idiomes. |
 | 30/11/2026 | Es reorganitza la capçalera del catàleg amb sessió iniciada. | Amb flexbox, cada acció del menú manté el text en una línia (`white-space: nowrap`) i el contenidor fa `flex-wrap`, de manera que quan no hi cap tot el menú baixa a una segona fila en lloc de comprimir les etiquetes. |
+| 30/11/2026 | El logo de ProTube torna a la pàgina d'inici. | El logo és un enllaç a `#`; la navegació per hash del frontend detecta el canvi i mostra el catàleg. L'enllaç té estat de focus visible per a teclat i el text alternatiu "ProTube home" com a nom accessible. |
 
 ## 8. Temes pendents
 
