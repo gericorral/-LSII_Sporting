@@ -496,3 +496,7 @@ content in this file.
   `prompts/26-add-e2e-tests.md`; the backend container now prepares the mounted
   media directory before starting Java as the non-root `app` user. The change is
   documented in the Catalan study guide and Word export.
+- 2026-11-30: Prepared `docs/DELIVERY.md` from the approved
+  `prompts/44-prepare-delivery-checklist.md`; implementation and coverage claims
+  cite repository evidence, while team details and Agile activities are left for
+  confirmation. This AI-generated documentation change is logged here.
