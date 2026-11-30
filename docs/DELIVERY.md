@@ -9,7 +9,7 @@
 * Chadi ([email pending])
 * Daniel ([email pending])
 * Gerard ([email pending])
-* Marc ([email pending])
+* Marc Lopez (mlopezcor@edu.tecnocampus.cat)
 * Marti ([email pending])
 
 ## MVP
