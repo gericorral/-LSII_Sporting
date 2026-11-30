@@ -12,6 +12,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.http.HttpServletRequest;
 
+import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -19,6 +20,10 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+    private static final String GOOGLE_SIGN_IN_FAILED = "Google sign-in failed.";
+    private static final String LOCAL_ACCOUNT_CONFLICT =
+            "A local account already uses this email. Sign in with your password; Google was not linked.";
+
     @Value("${pro_tube.frontend.url:http://localhost:5173}")
     private String frontendUrl;
 
@@ -62,8 +67,8 @@ public class SecurityConfig {
 
     /**
      * The frontend may be reachable through several origins (for example the Nginx container on port 80
-     * and the backend-served bundle on port 8080). Redirect back to the configured origin the OAuth callback
-     * arrived on, falling back to the first configured one so arbitrary hosts are never trusted.
+     * and the backend-served bundle on port 8080). Only configured origins are ever returned: the request
+     * contributes just its port and whether it is secure, so the Host header cannot steer the redirect.
      */
     String frontendBaseUrl(HttpServletRequest request) {
         List<String> candidates = Arrays.stream(frontendUrl.split(","))
@@ -75,14 +80,32 @@ public class SecurityConfig {
             return "";
         }
         if (request != null) {
-            String origin = requestOrigin(request);
+            boolean secure = request.isSecure();
+            int requestPort = effectivePort(secure, request.getServerPort());
             for (String candidate : candidates) {
-                if (candidate.equalsIgnoreCase(origin)) {
+                if (servesPort(candidate, secure, requestPort)) {
                     return candidate;
                 }
             }
         }
         return candidates.get(0);
+    }
+
+    private static boolean servesPort(String candidate, boolean secure, int port) {
+        try {
+            URI uri = URI.create(candidate);
+            boolean candidateSecure = "https".equalsIgnoreCase(uri.getScheme());
+            return candidateSecure == secure && effectivePort(candidateSecure, uri.getPort()) == port;
+        } catch (IllegalArgumentException invalidConfiguration) {
+            return false;
+        }
+    }
+
+    private static int effectivePort(boolean secure, int port) {
+        if (port > 0) {
+            return port;
+        }
+        return secure ? 443 : 80;
     }
 
     private static String withoutTrailingSlash(String url) {
@@ -93,18 +116,12 @@ public class SecurityConfig {
         return result;
     }
 
-    private static String requestOrigin(HttpServletRequest request) {
-        String scheme = request.getScheme();
-        int port = request.getServerPort();
-        boolean defaultPort = port <= 0
-                || ("http".equalsIgnoreCase(scheme) && port == 80)
-                || ("https".equalsIgnoreCase(scheme) && port == 443);
-        return scheme + "://" + request.getServerName() + (defaultPort ? "" : ":" + port);
-    }
-
-    private String errorMessage(Exception exception) {
-        Throwable cause = exception.getCause() instanceof GoogleAccountConflictException
-                ? exception.getCause() : exception;
-        return cause.getMessage() == null ? "Google sign-in failed." : cause.getMessage();
+    /**
+     * Only fixed messages are placed in the redirect so provider or request data is never reflected.
+     */
+    private static String errorMessage(Exception exception) {
+        boolean localAccountConflict = exception instanceof GoogleAccountConflictException
+                || exception.getCause() instanceof GoogleAccountConflictException;
+        return localAccountConflict ? LOCAL_ACCOUNT_CONFLICT : GOOGLE_SIGN_IN_FAILED;
     }
 }

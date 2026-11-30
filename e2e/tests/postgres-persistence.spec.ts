@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { mp4Video, pngThumbnail } from './media';
 
 test('video metadata survives a backend restart because it is stored in PostgreSQL', async ({ page }) => {
   const suffix = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
@@ -17,16 +18,8 @@ test('video metadata survives a backend restart because it is stored in PostgreS
   await page.getByRole('link', { name: 'Upload video' }).click();
   await page.getByLabel('Title').fill(videoTitle);
   await page.getByLabel('Description').fill('Metadata must survive a backend restart.');
-  await page.getByLabel('Image thumbnail').setInputFiles({
-    name: 'restart-thumbnail.png',
-    mimeType: 'image/png',
-    buffer: Buffer.from('synthetic PNG content for persistence testing'),
-  });
-  await page.getByLabel('MP4 video').setInputFiles({
-    name: 'restart-video.mp4',
-    mimeType: 'video/mp4',
-    buffer: Buffer.from('synthetic MP4 content for persistence testing'),
-  });
+  await page.getByLabel('Image thumbnail').setInputFiles(pngThumbnail('restart-thumbnail.png'));
+  await page.getByLabel('MP4 video').setInputFiles(mp4Video('restart-video.mp4'));
   await page.getByRole('button', { name: 'Upload video' }).click();
   await expect(page.getByRole('heading', { name: 'Available videos' })).toBeVisible();
   await page.getByPlaceholder('Search videos').fill(videoTitle);

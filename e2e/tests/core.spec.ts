@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { mp4Video, pngThumbnail } from './media';
 
 test('authenticated user can register, upload, search, play and comment', async ({ page }) => {
   const suffix = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
@@ -20,16 +21,8 @@ test('authenticated user can register, upload, search, play and comment', async 
 
   await page.getByLabel('Title').fill(videoTitle);
   await page.getByLabel('Description').fill('Video created by the end-to-end test.');
-  await page.getByLabel('Image thumbnail').setInputFiles({
-    name: 'e2e-thumbnail.png',
-    mimeType: 'image/png',
-    buffer: Buffer.from('synthetic PNG content for the upload contract'),
-  });
-  await page.getByLabel('MP4 video').setInputFiles({
-    name: 'e2e-video.mp4',
-    mimeType: 'video/mp4',
-    buffer: Buffer.from('synthetic MP4 content for the upload contract'),
-  });
+  await page.getByLabel('Image thumbnail').setInputFiles(pngThumbnail('e2e-thumbnail.png'));
+  await page.getByLabel('MP4 video').setInputFiles(mp4Video('e2e-video.mp4'));
   await page.getByRole('button', { name: 'Upload video' }).click();
 
   await expect(page.getByRole('heading', { name: 'Available videos' })).toBeVisible();

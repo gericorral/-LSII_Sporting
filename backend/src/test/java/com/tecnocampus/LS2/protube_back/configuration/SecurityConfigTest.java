@@ -41,7 +41,7 @@ class SecurityConfigTest {
     }
 
     @Test
-    void oauthFailureEscapesMessageAndRedirectsToLogin() throws Exception {
+    void oauthFailureNeverReflectsTheProviderMessage() throws Exception {
         SecurityConfig config = new SecurityConfig();
         ReflectionTestUtils.setField(config, "frontendUrl", "http://localhost");
         MockHttpServletResponse response = new MockHttpServletResponse();
@@ -49,7 +49,7 @@ class SecurityConfigTest {
         config.oauthFailureHandler().onAuthenticationFailure(null, response,
                 new OAuth2AuthenticationException(new OAuth2Error("server_error"), "Google unavailable"));
 
-        assertEquals("http://localhost/#login?oauthError=Google+unavailable", response.getRedirectedUrl());
+        assertEquals("http://localhost/#login?oauthError=Google+sign-in+failed.", response.getRedirectedUrl());
     }
 
     @Test
@@ -122,5 +122,21 @@ class SecurityConfigTest {
 
         ReflectionTestUtils.setField(config, "frontendUrl", " , ");
         assertEquals("", config.frontendBaseUrl(secure));
+    }
+
+    @Test
+    void ignoresInvalidConfiguredOriginsAndRedirectsWrappedConflicts() throws Exception {
+        SecurityConfig config = new SecurityConfig();
+        ReflectionTestUtils.setField(config, "frontendUrl", "http://bad host, http://localhost:8080");
+        MockHttpServletRequest backendPort = new MockHttpServletRequest();
+        backendPort.setServerPort(8080);
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        config.oauthFailureHandler().onAuthenticationFailure(backendPort, response,
+                new OAuth2AuthenticationException(new OAuth2Error("server_error"), "wrapped",
+                        new GoogleAccountConflictException()));
+
+        assertTrue(response.getRedirectedUrl().startsWith("http://localhost:8080/#login?oauthError="));
+        assertTrue(response.getRedirectedUrl().contains("local+account"));
     }
 }
