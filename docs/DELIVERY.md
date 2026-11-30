@@ -1,16 +1,13 @@
 # Delivery of Sporting
 
-> The group has provided five member names, while the course rubric specifies teams
-> of 3–4. Confirm with the teaching staff that five members are accepted. Add each
-> member's email address before submitting. The checklist below reports implementation
-> evidence in this repository; it does not claim that team ceremonies or presentations
-> took place.
+> The checklist below reports implementation evidence in this repository; it does not
+> claim that team ceremonies or presentations took place.
 
-* Chadi ([email pending])
-* Daniel ([email pending])
-* Gerard ([email pending])
+* Chadi Aghailan (caghailane@edu.tecnocampus.cat)
+* Daniel Cano (dcanoa@edu.tecnocampus.cat)
+* Gerard Corral (gcorrals@edu.tecnocampus.cat)
 * Marc Lopez (mlopezcor@edu.tecnocampus.cat)
-* Marti ([email pending])
+* Marti Codina (mcodinap@edu.tecnocampus.cat)
 
 ## MVP
 

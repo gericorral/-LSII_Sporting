@@ -500,3 +500,7 @@ content in this file.
   `prompts/44-prepare-delivery-checklist.md`; implementation and coverage claims
   cite repository evidence, while team details and Agile activities are left for
   confirmation. This AI-generated documentation change is logged here.
+- 2026-11-30: Updated the team member names and TecnoCampus email addresses in
+  `docs/DELIVERY.md` using the approved `prompts/44-prepare-delivery-checklist.md`;
+  pending member emails were removed and Marc Lopez was included. This
+  AI-generated documentation change is logged here.
