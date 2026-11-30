@@ -171,6 +171,33 @@ describe('App routes', () => {
     expect(screen.getByRole('button', { name: 'Fake login' })).toBeInTheDocument();
   });
 
+  it('asks for login before showing the own profile and limits search length', async () => {
+    mockedAxios.get.mockImplementation((url) =>
+      String(url).includes('/auth/me')
+        ? Promise.reject(new Error('not authenticated'))
+        : Promise.resolve({
+            data: {
+              userId: '1',
+              username: 'player_1',
+              displayName: 'Player One',
+              description: null,
+              avatarPath: null,
+              website: null,
+              location: null,
+              publicProfile: true,
+            },
+          })
+    );
+    render(<App />);
+    expect(screen.getByLabelText('Search videos')).toHaveAttribute('maxLength', '100');
+
+    window.location.hash = '#profile';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Fake login' }));
+
+    expect(await screen.findByDisplayValue('Player One')).toBeInTheDocument();
+  });
+
   it('shows the upload form after authenticating from the upload route', async () => {
     window.location.hash = '#upload';
     render(<App />);

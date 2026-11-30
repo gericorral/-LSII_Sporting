@@ -12,6 +12,8 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 class JdbcVideoPublicationAdapterTest {
@@ -48,5 +50,26 @@ class JdbcVideoPublicationAdapterTest {
 
         assertThrows(IllegalStateException.class,
                 () -> adapter.publish(id, "Title", "Description", UUID.randomUUID(), video, thumbnail));
+    }
+
+    @Test
+    void persistsTheDurationReadByTheFileStorage() {
+        FileVideoPublicationAdapter storage = mock(FileVideoPublicationAdapter.class);
+        JdbcTemplate jdbcTemplate = mock(JdbcTemplate.class);
+        JdbcVideoPublicationAdapter adapter = new JdbcVideoPublicationAdapter(storage, jdbcTemplate);
+        UUID ownerId = UUID.randomUUID();
+        String id = UUID.randomUUID().toString();
+        VideoFile video = new VideoFile(new ByteArrayInputStream(new byte[]{1}), 1L, "video/mp4");
+        var thumbnail = new UploadVideoUseCase.ThumbnailFile(
+                new ByteArrayInputStream(new byte[]{4}), 1L, "image/webp");
+        when(storage.publish(id, "Title", "Description", ownerId, video, thumbnail)).thenReturn(
+                new com.tecnocampus.LS2.protube_back.video.domain.model.VideoSummary(
+                        id, "Title", "Description", 12, "/media/" + id + ".webp", "/media/" + id + ".mp4"));
+
+        var result = adapter.publish(id, "Title", "Description", ownerId, video, thumbnail);
+
+        assertEquals(12, result.duration());
+        verify(jdbcTemplate).update(contains("duration_seconds"), eq(UUID.fromString(id)), eq(ownerId),
+                eq("Title"), eq("Description"), eq(id), eq(12));
     }
 }

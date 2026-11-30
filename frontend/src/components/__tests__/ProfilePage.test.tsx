@@ -78,7 +78,7 @@ describe('ProfilePage', () => {
   it('loads and changes the subscription state for a public profile', async () => {
     mockedAxios.get.mockResolvedValueOnce({ data: profile }).mockResolvedValueOnce({ data: { subscribed: true } });
     mockedAxios.mockResolvedValue({ data: { subscribed: false } });
-    render(<ProfilePage userId="1" editable={false} onBack={jest.fn()} />);
+    render(<ProfilePage userId="1" currentUserId="viewer" editable={false} onBack={jest.fn()} />);
 
     expect(await screen.findByRole('button', { name: 'Unsubscribe' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Unsubscribe' }));
@@ -92,7 +92,7 @@ describe('ProfilePage', () => {
   it('shows subscription update errors', async () => {
     mockedAxios.get.mockResolvedValueOnce({ data: profile }).mockResolvedValueOnce({ data: { subscribed: false } });
     mockedAxios.mockRejectedValue(new Error('offline'));
-    render(<ProfilePage userId="1" editable={false} onBack={jest.fn()} />);
+    render(<ProfilePage userId="1" currentUserId="viewer" editable={false} onBack={jest.fn()} />);
 
     fireEvent.click(await screen.findByRole('button', { name: 'Subscribe' }));
     expect(await screen.findByText('Unable to update your subscription.')).toBeInTheDocument();
@@ -156,7 +156,7 @@ describe('ProfilePage', () => {
 
   it('keeps the public profile visible when subscription status cannot be loaded', async () => {
     mockedAxios.get.mockResolvedValueOnce({ data: profile }).mockRejectedValueOnce(new Error('offline'));
-    render(<ProfilePage userId="1" editable={false} onBack={jest.fn()} />);
+    render(<ProfilePage userId="1" currentUserId="viewer" editable={false} onBack={jest.fn()} />);
 
     expect(await screen.findByText('A video fan')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Subscribe' })).toBeInTheDocument();
@@ -198,5 +198,36 @@ describe('ProfilePage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save profile' }));
 
     expect(await screen.findByText('Unable to save your profile (500).')).toBeInTheDocument();
+  });
+
+  it('hides the subscription control on the viewer own public profile', async () => {
+    mockedAxios.get.mockResolvedValue({ data: profile });
+    render(<ProfilePage userId="1" currentUserId="1" editable={false} onBack={jest.fn()} />);
+
+    expect(await screen.findByText('A video fan')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Subscribe' })).not.toBeInTheDocument();
+    expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks anonymous visitors to log in before subscribing', async () => {
+    mockedAxios.get.mockResolvedValue({ data: profile });
+    render(<ProfilePage userId="1" editable={false} onBack={jest.fn()} />);
+
+    expect(await screen.findByText('Log in to subscribe.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Subscribe' })).not.toBeInTheDocument();
+  });
+
+  it('distinguishes expired sessions from translated server subscription errors', async () => {
+    mockedAxios.isAxiosError.mockReturnValue(true);
+    mockedAxios.get.mockResolvedValueOnce({ data: profile }).mockResolvedValueOnce({ data: { subscribed: false } });
+    mockedAxios
+      .mockRejectedValueOnce({ response: { status: 401, data: { message: 'Log in to manage subscriptions.' } } })
+      .mockRejectedValueOnce({ response: { status: 400, data: { message: 'Users cannot subscribe to themselves.' } } });
+    render(<ProfilePage userId="1" currentUserId="viewer" editable={false} onBack={jest.fn()} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByText('Log in to subscribe.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByText('You cannot subscribe to yourself.')).toBeInTheDocument();
   });
 });

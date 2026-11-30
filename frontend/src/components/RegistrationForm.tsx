@@ -3,6 +3,7 @@ import axios from 'axios';
 import { getEnv } from '../utils/Env';
 import { useTranslation } from 'react-i18next';
 import { isValidEmail } from '../utils/validation';
+import { translateServerMessage } from '../utils/serverMessages';
 
 type RegistrationUser = {
   id: string;
@@ -57,10 +58,10 @@ export default function RegistrationForm({ onRegistered }: RegistrationFormProps
     } catch (error: unknown) {
       if (axios.isAxiosError<{ field?: string; message?: string }>(error)) {
         const data = error.response?.data;
-        if (error.response?.status === 409 && data?.field && data.message) {
-          setErrors({ [data.field]: data.message });
+        if (error.response?.status && error.response.status < 500 && data?.field && data.message) {
+          setErrors({ [data.field]: translateServerMessage(data.message) });
         } else {
-          setServerError(data?.message || t('auth.registrationFailed'));
+          setServerError(translateServerMessage(data?.message, t('auth.registrationFailed')));
         }
       } else {
         setServerError(t('auth.registrationFailed'));
@@ -161,7 +162,7 @@ export default function RegistrationForm({ onRegistered }: RegistrationFormProps
         {t('auth.signUpGoogle')}
       </a>
       <p className="registration-footer">
-        {t('auth.alreadyAccount')} <a href="#">{t('backToVideos')}</a>
+        {t('auth.alreadyAccount')} <a href="#login">{t('login')}</a>
       </p>
     </section>
   );

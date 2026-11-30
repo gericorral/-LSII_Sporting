@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getEnv } from './utils/Env';
 import { toSafeId } from './utils/safeId';
+import i18n from './i18n';
 
 type FavoriteState = 'loading' | 'ready' | 'saving' | 'error';
 
@@ -23,7 +24,7 @@ export function useVideoFavorite(videoId: string, authenticated: boolean) {
     const safeVideoId = toSafeId(videoId);
     if (!safeVideoId) {
       setState('error');
-      setMessage('Unable to load favorite status.');
+      setMessage(i18n.t('video.favoriteLoadError'));
       return () => {
         active = false;
       };
@@ -41,7 +42,7 @@ export function useVideoFavorite(videoId: string, authenticated: boolean) {
       .catch(() => {
         if (!active) return;
         setState('error');
-        setMessage('Unable to load favorite status.');
+        setMessage(i18n.t('video.favoriteLoadError'));
       });
     return () => {
       active = false;
@@ -52,7 +53,7 @@ export function useVideoFavorite(videoId: string, authenticated: boolean) {
     const safeVideoId = toSafeId(videoId);
     if (!safeVideoId) {
       setState('error');
-      setMessage('The favorite could not be updated.');
+      setMessage(i18n.t('video.favoriteUpdateError'));
       return;
     }
     setMessage('');
@@ -71,7 +72,7 @@ export function useVideoFavorite(videoId: string, authenticated: boolean) {
       setState('ready');
     } catch {
       setState('error');
-      setMessage('The favorite could not be updated.');
+      setMessage(i18n.t('video.favoriteUpdateError'));
     }
   };
 

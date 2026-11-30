@@ -59,7 +59,7 @@ describe('LoginForm', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrongpass' } });
     fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
 
-    await waitFor(() => expect(screen.getByText('Invalid email or password')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Invalid email or password.')).toBeInTheDocument());
   });
 
   it('shows a fallback for an Axios error without a server message', async () => {

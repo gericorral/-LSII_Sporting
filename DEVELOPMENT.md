@@ -45,7 +45,7 @@ python3 main.py --store=/absolute/path/to/videos --id=10 --videos=../../resource
 | `ENV_PROTUBE_STORE_DIR`            | optional locally, required for external/production stores | Store folder override. If omitted during local development, the backend uses `../video-store/` relative to `backend/`; Docker uses the repository `./video-store` mount. End an override with a path separator (`/` or `\`). |
 | `ENV_PROTUBE_GOOGLE_CLIENT_ID`     | Google OAuth login      | Google OAuth client id                                                                           |
 | `ENV_PROTUBE_GOOGLE_CLIENT_SECRET` | Google OAuth login      | Google OAuth client secret                                                                       |
-| `ENV_PROTUBE_FRONTEND_URL`        | Google OAuth login      | Frontend origin used after OAuth success or failure (defaults to `http://localhost:5173`)        |
+| `ENV_PROTUBE_FRONTEND_URL`        | Google OAuth login      | Comma-separated frontend origins used after OAuth; the one matching the callback origin wins (defaults to `http://localhost:5173`) |
 | `ENV_PROTUBE_DB_HOST`              | `dev`/`prod` profiles   | PostgreSQL host (defaults to `localhost` locally and `db` in Docker)                             |
 | `ENV_PROTUBE_DB_USER`              | `dev`/`prod` profiles   | PostgreSQL database user                                                                           |
 | `ENV_PROTUBE_DB_PWD`               | `dev`/`prod` profiles   | PostgreSQL database password                                                                       |
@@ -67,9 +67,11 @@ After Google authenticates, the backend provisions a user and profile when the G
 subject is new, stores the subject in `auth_accounts`, and establishes the same HTTP
 session used by local login. An existing local account with the same email is never
 linked automatically; sign in locally instead.
-Docker Compose redirects back to `http://localhost` by default. For the Vite
-development server, set `ENV_PROTUBE_FRONTEND_URL=http://localhost:5173` before
-starting the backend.
+Docker Compose accepts both `http://localhost` (Nginx frontend) and
+`http://localhost:8080` (bundle served by the backend) and redirects to whichever
+origin the OAuth callback arrived on; other hosts fall back to the first configured
+origin. For the Vite development server, set
+`ENV_PROTUBE_FRONTEND_URL=http://localhost:5173` before starting the backend.
 
 ```bash
 # Linux / macOS

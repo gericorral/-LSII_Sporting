@@ -39,7 +39,7 @@ public class VideoRatingController {
             return ResponseEntity.status(401).body(Map.of("message", "Log in to rate videos."));
         }
         try {
-            VideoRating result = rateVideoUseCase.rate(videoId, userId, request == null ? 0 : request.rating());
+            VideoRating result = rateVideoUseCase.rate(videoId, userId, request == null ? 0 : request.wholeRating());
             return ResponseEntity.ok(result);
         } catch (RateVideoUseCase.InvalidRatingException exception) {
             return ResponseEntity.badRequest().body(Map.of("message", exception.getMessage()));
@@ -48,6 +48,16 @@ public class VideoRatingController {
         }
     }
 
-    public record RatingRequest(int rating) {
+    public record RatingRequest(Double rating) {
+        /**
+         * Fractional or missing ratings map to 0 so the service rejects them instead of
+         * Jackson silently truncating values such as 3.5.
+         */
+        int wholeRating() {
+            if (rating == null || rating % 1 != 0 || rating < 1 || rating > 5) {
+                return 0;
+            }
+            return rating.intValue();
+        }
     }
 }

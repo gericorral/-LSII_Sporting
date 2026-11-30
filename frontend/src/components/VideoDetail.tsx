@@ -7,6 +7,7 @@ import { useVideoRating } from '../useVideoRating';
 import { useVideoFavorite } from '../useVideoFavorite';
 import { useTranslation } from 'react-i18next';
 import { toSafeId } from '../utils/safeId';
+import { translateServerMessage } from '../utils/serverMessages';
 
 type VideoDetailProps = {
   video: VideoSummary;
@@ -85,10 +86,12 @@ const VideoDetail = ({ video, canEdit = false, onUpdated, loggedUser = null }: V
         : await axios.put(`${getEnv().API_BASE_URL}/profiles/${ownerId}/subscription`, {}, { withCredentials: true });
       setSubscribed(response.data.subscribed);
     } catch (error: unknown) {
-      if (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) {
-        setSubscriptionMessage(error.response.data.message);
-      } else {
+      if (axios.isAxiosError<{ message?: string }>(error) && error.response?.status === 401) {
         setSubscriptionMessage(t('video.loginSubscribe'));
+      } else if (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) {
+        setSubscriptionMessage(translateServerMessage(error.response.data.message));
+      } else {
+        setSubscriptionMessage(t('profile.updateSubscriptionError'));
       }
     } finally {
       setSubscriptionSaving(false);
@@ -121,7 +124,7 @@ const VideoDetail = ({ video, canEdit = false, onUpdated, loggedUser = null }: V
       setEditing(false);
     } catch (saveError: unknown) {
       if (axios.isAxiosError<{ message?: string }>(saveError)) {
-        setError(saveError.response?.data?.message || t('video.updateFailed'));
+        setError(translateServerMessage(saveError.response?.data?.message, t('video.updateFailed')));
       } else {
         setError(t('video.updateFailed'));
       }

@@ -151,6 +151,7 @@ export default function CommentsSection({ videoId, loggedUser }: CommentsSection
         </div>
         {replyTo === comment.id && (
           <form
+            className="comment-form reply-form"
             onSubmit={(event) => {
               event.preventDefault();
               void submitReply(comment.id);
@@ -190,7 +191,7 @@ export default function CommentsSection({ videoId, loggedUser }: CommentsSection
             aria-describedby="comment-help"
             required
           />
-          <small id="comment-help">{MAX_COMMENT_LENGTH} characters maximum.</small>
+          <small id="comment-help">{t('comments.maxLength', { count: MAX_COMMENT_LENGTH })}</small>
           {submitMessage && <p role="alert">{submitMessage}</p>}
           <button type="submit" disabled={submitting}>
             {submitting ? t('comments.posting') : t('comments.post')}

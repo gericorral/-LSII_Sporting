@@ -17,6 +17,8 @@ import { useDarkMode } from './useDarkMode';
 import { useTranslation } from 'react-i18next';
 import LanguageSelector from './components/LanguageSelector';
 
+const MAX_SEARCH_LENGTH = 100;
+
 function App() {
   const { t } = useTranslation();
   const [authenticated, setAuthenticated] = useState(false);
@@ -120,11 +122,23 @@ function ContentApp({
     );
   }
 
+  if (hash === '#profile' && !authenticatedUser) {
+    return (
+      <LoginForm
+        onLoggedIn={(user) => {
+          setLoggedUser(user);
+          window.location.hash = '#profile';
+        }}
+      />
+    );
+  }
+
   if (hash === '#profile' || profileId) {
     return (
       <ProfilePage
         userId={profileId}
         editable={!profileId}
+        currentUserId={authenticatedUser?.id}
         onProfileUpdated={handleProfileUpdated}
         onBack={() => {
           setHash('');
@@ -301,6 +315,7 @@ function VideoCatalog({
                 <input
                   type="search"
                   id="video-search-input"
+                  maxLength={MAX_SEARCH_LENGTH}
                   value={searchText}
                   onChange={(event) => setSearchText(event.target.value)}
                   placeholder={t('searchVideos')}
@@ -342,7 +357,7 @@ function VideoCatalog({
                           .toUpperCase()}
                       </span>
                     )}
-                    <span>Hi, {loggedUser.displayName || loggedUser.username}</span>
+                    <span>{t('greeting', { name: loggedUser.displayName || loggedUser.username })}</span>
                   </a>
                   <a href="#upload">{t('uploadVideo')}</a>
                   <a href="#analytics">{t('analytics')}</a>

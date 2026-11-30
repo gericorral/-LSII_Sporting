@@ -52,13 +52,14 @@ public class FileVideoPublicationAdapter implements VideoPublicationPort {
             try (var content = thumbnail.content()) {
                 Files.copy(content, temporary.get(1), StandardCopyOption.REPLACE_EXISTING);
             }
-            objectMapper.writeValue(temporary.get(2).toFile(),
-                    new UploadMetadata(title, new Metadata(description), ownerId, new Analytics(0, 0, 0)));
+            Integer duration = Mp4DurationReader.readSeconds(temporary.get(0)).orElse(null);
+            objectMapper.writeValue(temporary.get(2).toFile(), new UploadMetadata(
+                    title, duration, new Metadata(description), ownerId, new Analytics(0, 0, 0)));
             for (int index = 0; index < temporary.size(); index++) {
                 moveAtomically(temporary.get(index), published.get(index));
             }
             return new VideoSummary(
-                    id, title, description, null, "/media/" + thumbnailFileName, "/media/" + id + ".mp4"
+                    id, title, description, duration, "/media/" + thumbnailFileName, "/media/" + id + ".mp4"
             );
         } catch (IOException | RuntimeException exception) {
             deleteFiles(temporary);
@@ -98,7 +99,8 @@ public class FileVideoPublicationAdapter implements VideoPublicationPort {
         });
     }
 
-    private record UploadMetadata(String title, Metadata meta, UUID ownerId, Analytics analytics) {
+    private record UploadMetadata(String title, Integer duration, Metadata meta, UUID ownerId,
+                                  Analytics analytics) {
     }
 
     private record Metadata(String description) {

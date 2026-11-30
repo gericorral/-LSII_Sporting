@@ -31,7 +31,7 @@ class VideoRatingControllerTest {
         when(session.currentUserId()).thenReturn(userId);
         when(useCase.rate("video", userId, 4)).thenReturn(rating);
 
-        assertEquals(200, controller.rate("video", new VideoRatingController.RatingRequest(4))
+        assertEquals(200, controller.rate("video", new VideoRatingController.RatingRequest(4.0))
                 .getStatusCode().value());
         verify(useCase).rate("video", userId, 4);
     }
@@ -39,7 +39,7 @@ class VideoRatingControllerTest {
     @Test
     void protectsAndValidatesRatingEndpoint() {
         when(session.currentUserId()).thenReturn(null);
-        assertEquals(401, controller.rate("video", new VideoRatingController.RatingRequest(4))
+        assertEquals(401, controller.rate("video", new VideoRatingController.RatingRequest(4.0))
                 .getStatusCode().value());
         assertEquals(401, controller.rate("video", null).getStatusCode().value());
 
@@ -47,12 +47,27 @@ class VideoRatingControllerTest {
         when(useCase.rate("video", userId, 0))
                 .thenThrow(new RateVideoUseCase.InvalidRatingException("Rating must be between 1 and 5."));
         assertEquals(400, controller.rate("video", null).getStatusCode().value());
-        assertEquals(400, controller.rate("video", new VideoRatingController.RatingRequest(0))
+        assertEquals(400, controller.rate("video", new VideoRatingController.RatingRequest(0.0))
                 .getStatusCode().value());
 
         when(session.currentUserId()).thenReturn(null);
         when(useCase.getRating("missing", null))
                 .thenThrow(new RateVideoUseCase.VideoNotFoundException("missing"));
         assertEquals(404, controller.getRating("missing").getStatusCode().value());
+    }
+
+    @Test
+    void rejectsFractionalAndMissingRatingsInsteadOfTruncating() {
+        when(session.currentUserId()).thenReturn(userId);
+        when(useCase.rate("video", userId, 0))
+                .thenThrow(new RateVideoUseCase.InvalidRatingException("Rating must be between 1 and 5."));
+
+        assertEquals(400, controller.rate("video", new VideoRatingController.RatingRequest(3.5))
+                .getStatusCode().value());
+        assertEquals(400, controller.rate("video", new VideoRatingController.RatingRequest(null))
+                .getStatusCode().value());
+        assertEquals(400, controller.rate("video", new VideoRatingController.RatingRequest(9.0))
+                .getStatusCode().value());
+        verify(useCase, never()).rate("video", userId, 3);
     }
 }

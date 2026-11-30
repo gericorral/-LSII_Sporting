@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
 import { getEnv } from './utils/Env';
+import i18n from './i18n';
 
 type LoadingState = 'loading' | 'success' | 'error' | 'idle';
 
@@ -51,10 +52,10 @@ export function useAllVideos() {
         setNextPage(1);
       }
       setLoading('success');
-    } catch (error: unknown) {
+    } catch {
       setLoading('error');
       if (currentRequest === requestId.current) {
-        setMessage('Error fetching videos: ' + (error as AxiosError).message);
+        setMessage(i18n.t('errors.fetchVideos'));
       }
     }
   }, []);
@@ -76,9 +77,9 @@ export function useAllVideos() {
         setNextPage((current) => current + 1);
       }
       setLoading('success');
-    } catch (error: unknown) {
+    } catch {
       setLoading('error');
-      setMessage('Error fetching more videos: ' + (error as AxiosError).message);
+      setMessage(i18n.t('errors.fetchMoreVideos'));
     }
   };
 

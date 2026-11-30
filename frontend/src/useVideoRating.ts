@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { getEnv } from './utils/Env';
 import { toSafeId } from './utils/safeId';
+import i18n from './i18n';
+import { translateServerMessage } from './utils/serverMessages';
 
 export type VideoRating = {
   videoId: string;
@@ -68,9 +70,9 @@ export function useVideoRating(videoId: string, enabled: boolean) {
       setRating(response.data);
     } catch (error: unknown) {
       if (axios.isAxiosError<{ message?: string }>(error)) {
-        setMessage(error.response?.data?.message || 'The video rating could not be saved.');
+        setMessage(translateServerMessage(error.response?.data?.message, i18n.t('video.ratingSaveError')));
       } else {
-        setMessage('The video rating could not be saved.');
+        setMessage(i18n.t('video.ratingSaveError'));
       }
     } finally {
       setSaving(false);

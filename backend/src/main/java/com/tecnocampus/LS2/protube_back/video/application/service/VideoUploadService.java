@@ -6,6 +6,8 @@ import com.tecnocampus.LS2.protube_back.video.domain.port.out.VideoPublicationPo
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
+import java.io.BufferedInputStream;
+import java.io.IOException;
 import java.util.UUID;
 
 @Service
@@ -26,15 +28,34 @@ public class VideoUploadService implements UploadVideoUseCase {
     public VideoSummary upload(String title, String description, VideoFile video,
                                ThumbnailFile thumbnail, UUID ownerId) {
         validate(title, description, video, thumbnail);
+        BufferedInputStream videoContent = MediaSignatures.replayable(video.content());
+        BufferedInputStream thumbnailContent = MediaSignatures.replayable(thumbnail.content());
+        validateSignatures(videoContent, thumbnailContent, thumbnail.contentType());
         try {
             return publicationPort.publish(
-                    UUID.randomUUID().toString(), title.trim(), description.trim(), ownerId, video, thumbnail
+                    UUID.randomUUID().toString(), title.trim(), description.trim(), ownerId,
+                    new VideoFile(videoContent, video.size(), video.contentType()),
+                    new ThumbnailFile(thumbnailContent, thumbnail.size(), thumbnail.contentType())
             );
         } catch (RuntimeException exception) {
             if (exception instanceof InvalidUploadException) {
                 throw exception;
             }
             throw new UploadFailedException("Unable to publish the video", exception);
+        }
+    }
+
+    private void validateSignatures(BufferedInputStream video, BufferedInputStream thumbnail,
+                                    String thumbnailContentType) {
+        try {
+            if (!MediaSignatures.isMp4(MediaSignatures.peekHeader(video))) {
+                throw new InvalidUploadException("The video file is not a valid MP4.");
+            }
+            if (!MediaSignatures.matchesImageType(MediaSignatures.peekHeader(thumbnail), thumbnailContentType)) {
+                throw new InvalidUploadException("The thumbnail is not a valid JPEG, PNG, WebP or GIF image.");
+            }
+        } catch (IOException exception) {
+            throw new UploadFailedException("Unable to read the uploaded files", exception);
         }
     }
 

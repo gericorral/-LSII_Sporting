@@ -3,6 +3,7 @@ import axios, { AxiosError } from 'axios';
 import { getEnv } from './utils/Env';
 import { toSafeId } from './utils/safeId';
 import type { VideoSummary } from './useAllVideos';
+import i18n from './i18n';
 
 type LoadingState = 'loading' | 'success' | 'error';
 
@@ -15,7 +16,7 @@ export function useVideo(id: string) {
     const safeId = toSafeId(id);
     if (!safeId) {
       setLoading('error');
-      setMessage('Video not found.');
+      setMessage(i18n.t('video.notFound'));
       return;
     }
     const getVideo = async () => {
@@ -26,9 +27,7 @@ export function useVideo(id: string) {
       } catch (error: unknown) {
         setLoading('error');
         setMessage(
-          (error as AxiosError).response?.status === 404
-            ? 'Video not found.'
-            : `Error fetching video: ${(error as AxiosError).message}`
+          (error as AxiosError).response?.status === 404 ? i18n.t('video.notFound') : i18n.t('video.fetchError')
         );
       }
     };

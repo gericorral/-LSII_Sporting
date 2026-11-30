@@ -94,6 +94,20 @@ class FileVideoPublicationAdapterTest {
         }
     }
 
+    @Test
+    void storesTheDurationReadFromTheMp4Header(@TempDir Path store) throws IOException {
+        FileVideoPublicationAdapter adapter = new FileVideoPublicationAdapter(store.toString(), new ObjectMapper());
+        byte[] mp4 = com.tecnocampus.LS2.protube_back.video.Mp4Samples.mp4WithDuration(1000, 9_600);
+
+        var result = adapter.publish("timed", "Timed", "Description", UUID.randomUUID(),
+                new VideoFile(new ByteArrayInputStream(mp4), mp4.length, "video/mp4"),
+                thumbnail("thumbnail bytes", "image/png"));
+
+        assertEquals(10, result.duration());
+        JsonNode metadata = new ObjectMapper().readTree(store.resolve("timed.json").toFile());
+        assertEquals(10, metadata.path("duration").asInt());
+    }
+
     private VideoFile video(String content) {
         byte[] bytes = content.getBytes(java.nio.charset.StandardCharsets.UTF_8);
         return new VideoFile(new ByteArrayInputStream(bytes), bytes.length, "video/mp4");

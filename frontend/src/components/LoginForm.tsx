@@ -3,6 +3,7 @@ import axios from 'axios';
 import { getEnv } from '../utils/Env';
 import { useTranslation } from 'react-i18next';
 import { isValidEmail } from '../utils/validation';
+import { translateServerMessage } from '../utils/serverMessages';
 
 type LoginUser = { id?: string; username: string; email: string };
 type LoginFormProps = { onLoggedIn: (user: LoginUser) => void; oauthError?: string };
@@ -37,7 +38,7 @@ export default function LoginForm({ onLoggedIn, oauthError }: LoginFormProps) {
       onLoggedIn(response.data);
     } catch (error: unknown) {
       if (axios.isAxiosError<{ message?: string }>(error)) {
-        setServerError(error.response?.data?.message || t('auth.unableLogin'));
+        setServerError(translateServerMessage(error.response?.data?.message, t('auth.unableLogin')));
       } else {
         setServerError(t('auth.unableLogin'));
       }
@@ -110,7 +111,7 @@ export default function LoginForm({ onLoggedIn, oauthError }: LoginFormProps) {
         </span>
         {t('auth.continueGoogle')}
       </a>
-      {oauthError && <p role="alert">{oauthError}</p>}
+      {oauthError && <p role="alert">{translateServerMessage(oauthError)}</p>}
       <p className="registration-footer">
         {t('auth.newTo')} <a href="#register">{t('createAccount')}</a>
       </p>

@@ -473,6 +473,15 @@ content in this file.
   keeping the token itself scoped to the scan step; this preserves optional scans
   while ensuring configured CI secrets can enable analysis. Uses the approved
   `prompts/42-configure-sonarcloud-quality.md`.
+- 2026-11-30: Fixed the defects of the exploratory QA review using
+  `prompts/43-fix-qa-review-defects.md`; `V11__restore_missing_v1_tables.sql` restores
+  favorites, subscriptions and preferences on Flyway-baselined databases, OAuth returns
+  to the configured frontend origin of the callback, blank passwords, non-http profile
+  URLs and fractional ratings are rejected, uploads are validated by their magic bytes
+  and store the MP4 duration, and the frontend translates API messages, syncs
+  `<html lang>`, fixes misleading subscription errors, contrast, control styles, text
+  overflow, the own-profile subscribe button and the anonymous profile route. The
+  AI-generated change is documented in the Catalan study guide and Word export.
 - 2026-11-28: Fixed CI E2E video uploads on fresh checkouts using the approved
   `prompts/26-add-e2e-tests.md`; the backend container now prepares the mounted
   media directory before starting Java as the non-root `app` user. The change is

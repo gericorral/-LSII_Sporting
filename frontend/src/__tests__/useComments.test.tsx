@@ -56,6 +56,6 @@ describe('useComments', () => {
     const { result } = renderHook(() => useComments('video-1'));
 
     await waitFor(() => expect(result.current.loading).toBe('error'));
-    expect(result.current.message).toContain('network');
+    expect(result.current.message).toBe('Unable to load the comments.');
   });
 });

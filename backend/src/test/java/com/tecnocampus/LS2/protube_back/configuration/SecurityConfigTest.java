@@ -83,4 +83,44 @@ class SecurityConfigTest {
 
         assertEquals("http://localhost/#login?oauthError=Google+sign-in+failed.", response.getRedirectedUrl());
     }
+
+    @Test
+    void redirectsToTheConfiguredFrontendOriginTheCallbackArrivedOn() {
+        SecurityConfig config = new SecurityConfig();
+        ReflectionTestUtils.setField(config, "frontendUrl", " http://localhost/ , http://localhost:8080 ,,");
+
+        MockHttpServletRequest backendPort = new MockHttpServletRequest();
+        backendPort.setServerPort(8080);
+        MockHttpServletRequest proxied = new MockHttpServletRequest();
+        MockHttpServletRequest unknown = new MockHttpServletRequest();
+        unknown.setServerName("evil.example");
+
+        assertEquals("http://localhost:8080", config.frontendBaseUrl(backendPort));
+        assertEquals("http://localhost", config.frontendBaseUrl(proxied));
+        assertEquals("http://localhost", config.frontendBaseUrl(unknown));
+        assertEquals("http://localhost", config.frontendBaseUrl(null));
+    }
+
+    @Test
+    void handlesSecureDefaultPortsAndMissingConfiguration() {
+        SecurityConfig config = new SecurityConfig();
+        ReflectionTestUtils.setField(config, "frontendUrl", "http://localhost:5173,https://protube.example");
+        MockHttpServletRequest secure = new MockHttpServletRequest();
+        secure.setScheme("https");
+        secure.setServerName("protube.example");
+        secure.setServerPort(443);
+        MockHttpServletRequest securePort = new MockHttpServletRequest();
+        securePort.setScheme("https");
+        securePort.setServerName("protube.example");
+        securePort.setServerPort(8443);
+        MockHttpServletRequest noPort = new MockHttpServletRequest();
+        noPort.setServerPort(-1);
+
+        assertEquals("https://protube.example", config.frontendBaseUrl(secure));
+        assertEquals("http://localhost:5173", config.frontendBaseUrl(securePort));
+        assertEquals("http://localhost:5173", config.frontendBaseUrl(noPort));
+
+        ReflectionTestUtils.setField(config, "frontendUrl", " , ");
+        assertEquals("", config.frontendBaseUrl(secure));
+    }
 }

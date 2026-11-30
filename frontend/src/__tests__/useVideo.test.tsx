@@ -41,7 +41,7 @@ describe('useVideo', () => {
 
     mockedAxios.get.mockRejectedValueOnce({ message: 'Network error' });
     rerender(<Harness id="broken" />);
-    await waitFor(() => expect(screen.getByText('Error fetching video: Network error')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Unable to load the video. Please try again.')).toBeInTheDocument());
   });
 
   it('rejects unsafe video identifiers without making a request', async () => {

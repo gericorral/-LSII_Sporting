@@ -369,4 +369,38 @@ describe('VideoDetail', () => {
     expect(mockedAxios.put).not.toHaveBeenCalled();
     expect(screen.getAllByRole('alert').map((alert) => alert.textContent)).toContain('The video could not be updated.');
   });
+
+  it('explains subscription failures without blaming the session when the user is logged in', async () => {
+    mockedAxios.get.mockImplementation((url) => {
+      if (String(url).includes('/profiles/author-1')) {
+        return Promise.resolve({
+          data: { userId: 'author-1', username: 'creator', displayName: 'Creator', avatarPath: null },
+        });
+      }
+      return Promise.resolve({ status: 200, data: { content: [], hasNext: false } });
+    });
+    mockedAxios.isAxiosError.mockReturnValue(true);
+    mockedAxios.put
+      .mockRejectedValueOnce({ response: { status: 500, data: {} } })
+      .mockRejectedValueOnce({ response: { status: 401, data: { message: 'Log in to manage subscriptions.' } } });
+    render(
+      <VideoDetail
+        loggedUser={{ id: 'viewer-1', username: 'viewer' }}
+        video={{
+          id: '1',
+          title: 'Video 1',
+          description: 'A description',
+          duration: 42,
+          thumbnailUrl: '/media/1.webp',
+          videoUrl: '/media/1.mp4',
+          ownerId: 'author-1',
+        }}
+      />
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByText('Unable to update your subscription.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Subscribe' }));
+    expect(await screen.findByText('Log in to subscribe.')).toBeInTheDocument();
+  });
 });
