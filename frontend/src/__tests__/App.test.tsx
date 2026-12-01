@@ -36,6 +36,12 @@ describe('App routes', () => {
     mockedUseVideo.mockReturnValue({ loading: 'loading', message: '', value: null });
   });
 
+  it('starts with the light theme so its accessible color palette is applied immediately', () => {
+    render(<App />);
+
+    expect(document.querySelector('.App')).toHaveClass('light-mode');
+  });
+
   it('opens registration from the hash route', () => {
     window.location.hash = '#register';
     render(<App />);

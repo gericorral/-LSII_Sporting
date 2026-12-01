@@ -504,3 +504,8 @@ content in this file.
   `docs/DELIVERY.md` using the approved `prompts/44-prepare-delivery-checklist.md`;
   pending member emails were removed and Marc Lopez was included. This
   AI-generated documentation change is logged here.
+- 2026-12-01: Improved frontend color contrast using the approved
+  `prompts/39-implement-frontend-accessibility.md`; light-theme secondary text,
+  links and keyboard focus are more legible from the initial render, while dark
+  mode keeps its own accessible colors and form buttons retain readable contrast.
+  The change is documented in the Catalan study guide and Word export.
