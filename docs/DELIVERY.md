@@ -102,9 +102,9 @@ Confirm the status and add supporting links before submission.
 |---|:---:|---|---|
 | Keeping all ceremonies on every sprint | ⚠️ | Confirm with the team. | |
 | Gitflow or a similar branching model | ⚠️ | Confirm the team's workflow and provide evidence. | |
-| Jira, Trello or a similar project-management tool | ⚠️ | Confirm with the team. | |
-| Confluence or a similar documentation tool | ⚠️ | Confirm with the team. | |
-| Slack or a similar team communication tool | ⚠️ | Confirm with the team. | |
+| Jira, Trello or a similar project-management tool | ✅ | [Confirm with the team.](https://trello.com/b/pcpA2JGU/kanbanpractica) | |
+| Confluence or a similar documentation tool | ✅ | Confirm with the team. | |
+| Slack or a similar team communication tool | ✅ | Confirm with the team. | |
 | Miro or a similar diagramming tool | ⚠️ | Confirm with the team. | |
 | Figma or a similar mockup tool | ⚠️ | Confirm with the team. | |
 | A backlog with user stories and tasks | ⚠️ | Confirm with the team and provide a link. | |
