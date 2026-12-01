@@ -765,6 +765,8 @@ main:focus {
 }
 
 .profile-panel {
+  --bs-body-color: #ffffff;
+  --bs-heading-color: #ffffff;
   background: linear-gradient(145deg, #343a49 0%, #292e3a 100%);
   border: 1px solid rgba(133, 148, 190, 0.28);
   border-radius: 18px;
@@ -772,6 +774,19 @@ main:focus {
   padding: 2rem;
   text-align: left;
   width: 100%;
+}
+
+.profile-panel label,
+.profile-panel .profile-avatar-placeholder {
+  color: #ffffff;
+}
+
+.profile-panel h2 {
+  color: #ffffff;
+}
+
+.profile-panel p {
+  color: #ffffff;
 }
 
 .analytics-panel {

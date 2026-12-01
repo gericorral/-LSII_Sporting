@@ -54,6 +54,11 @@ conservar el contrast del text blanc i els camps tornen a mostrar un contorn cla
 quan reben el focus. Aquest canvi afecta només la presentació del frontend i no
 modifica la preferència persistent ni les dades del backend.
 
+El formulari del perfil és una superfície fosca encara que el tema global sigui
+clar. Per això defineix els colors de text i encapçalaments dins del seu propi
+àmbit: el nom, l'usuari, les etiquetes dels camps i la inicial de l'avatar mantenen
+text clar sobre el panell, sense alterar els colors de les altres pantalles.
+
 ### Favorite Videos
 
 La funcionalitat de vídeos favorits permet que cada usuari autenticat desi o elimini

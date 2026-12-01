@@ -509,3 +509,8 @@ content in this file.
   links and keyboard focus are more legible from the initial render, while dark
   mode keeps its own accessible colors and form buttons retain readable contrast.
   The change is documented in the Catalan study guide and Word export.
+- 2026-12-01: Fixed unreadable profile text on the dark profile panel using the
+  approved `prompts/39-implement-frontend-accessibility.md`; profile headings,
+  form labels, username text and avatar initials now use light colors scoped to
+  that panel, including when the overall site is in light mode. Documented in
+  the Catalan study guide and Word export.
