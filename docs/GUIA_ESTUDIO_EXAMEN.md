@@ -4,7 +4,7 @@
 > després de cada canvi de codi. No substitueix el codi: resumeix què fa
 > l'aplicació, quines peces es modifiquen i quines decisions s'han de saber justificar.
 
-**Última actualització:** 28 de novembre de 2026
+**Última actualització:** 1 de desembre de 2026
 
 ### Subscripcions d'usuaris
 
@@ -42,6 +42,22 @@ El frontend carrega la preferència quan existeix una sessió, aplica les classe
 `light-mode` o `dark-mode` al contenidor principal i mostra un botó accessible per
 activar o desactivar el tema. El valor torna a l'estat anterior si la persistència
 falla; els usuaris anònims continuen amb el tema clar per defecte.
+
+### Contrast i focus dels temes
+
+El tema clar inicial utilitza colors de text secundari i enllaços més foscos sobre
+fons clars perquè la informació del catàleg, les metadades i les accions mantinguin
+un contrast llegible des del primer render. Les variables de color també defineixen
+el focus del teclat i els colors corresponents al tema fosc; els controls natius
+segueixen el tema actiu. Els botons d'autenticació tenen un fons més fosc per
+conservar el contrast del text blanc i els camps tornen a mostrar un contorn clar
+quan reben el focus. Aquest canvi afecta només la presentació del frontend i no
+modifica la preferència persistent ni les dades del backend.
+
+El formulari del perfil és una superfície fosca encara que el tema global sigui
+clar. Per això defineix els colors de text i encapçalaments dins del seu propi
+àmbit: el nom, l'usuari, les etiquetes dels camps i la inicial de l'avatar mantenen
+text clar sobre el panell, sense alterar els colors de les altres pantalles.
 
 ### Favorite Videos
 

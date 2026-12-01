@@ -496,3 +496,21 @@ content in this file.
   `prompts/26-add-e2e-tests.md`; the backend container now prepares the mounted
   media directory before starting Java as the non-root `app` user. The change is
   documented in the Catalan study guide and Word export.
+- 2026-11-30: Prepared `docs/DELIVERY.md` from the approved
+  `prompts/44-prepare-delivery-checklist.md`; implementation and coverage claims
+  cite repository evidence, while team details and Agile activities are left for
+  confirmation. This AI-generated documentation change is logged here.
+- 2026-11-30: Updated the team member names and TecnoCampus email addresses in
+  `docs/DELIVERY.md` using the approved `prompts/44-prepare-delivery-checklist.md`;
+  pending member emails were removed and Marc Lopez was included. This
+  AI-generated documentation change is logged here.
+- 2026-12-01: Improved frontend color contrast using the approved
+  `prompts/39-implement-frontend-accessibility.md`; light-theme secondary text,
+  links and keyboard focus are more legible from the initial render, while dark
+  mode keeps its own accessible colors and form buttons retain readable contrast.
+  The change is documented in the Catalan study guide and Word export.
+- 2026-12-01: Fixed unreadable profile text on the dark profile panel using the
+  approved `prompts/39-implement-frontend-accessibility.md`; profile headings,
+  form labels, username text and avatar initials now use light colors scoped to
+  that panel, including when the overall site is in light mode. Documented in
+  the Catalan study guide and Word export.
