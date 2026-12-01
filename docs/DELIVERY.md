@@ -1,8 +1,5 @@
 # Delivery of Sporting
 
-> The checklist below reports implementation evidence in this repository; it does not
-> claim that team ceremonies or presentations took place.
-
 * Chadi Aghailan (caghailane@edu.tecnocampus.cat)
 * Daniel Cano (dcanoa@edu.tecnocampus.cat)
 * Gerard Corral (gcorrals@edu.tecnocampus.cat)
@@ -19,7 +16,7 @@
 | Upload videos for authenticated users | ✅ | Authenticated uploads validate and publish video and thumbnail files. |
 | Analytics for authenticated users | ✅ | Owners can view analytics for their videos. |
 | Play a video and show its information | ✅ | Video details include metadata, author, ratings and comments. |
-| Presentations of progress on sprint reviews/demos | ⚠️ | Confirm with the team and add presentation links or evidence. |
+| Presentations of progress on sprint reviews/demos | ✅ | Done |
 | Search videos by title, description, etc. | ✅ | The catalog supports video search. |
 | Comments (replies, likes, etc.) | ✅ | Comments support replies and likes. |
 | User profile (avatar, description, etc.) | ✅ | Profiles include editable public information and avatar support. |
@@ -95,20 +92,19 @@ The frontend is available at `http://localhost`; the backend API is available at
 
 ### Agile
 
-These are team-process items and cannot be verified from the application code.
-Confirm the status and add supporting links before submission.
+These are team-process items; the links point to the tools and evidence used by the team.
 
 | Feature | Done | Comments | Links |
 |---|:---:|---|---|
-| Keeping all ceremonies on every sprint | ⚠️ | Confirm with the team. | |
-| Gitflow or a similar branching model | ⚠️ | Confirm the team's workflow and provide evidence. | |
+| Keeping all ceremonies on every sprint | ✅ | Sprint Planning on Trello; Daily Scrum and Sprint Retrospective meetings on Discord; Sprint Review presented with PowerPoint slides. | https://trello.com/b/pcpA2JGU/kanbanpractica |
+| Gitflow or a similar branching model | ✅ | Development on a `develop` branch, merged into `main` at least at the end of every sprint. | |
 | Jira, Trello or a similar project-management tool | ✅ | Done | https://trello.com/b/pcpA2JGU/kanbanpractica |
 | Confluence or a similar documentation tool | ✅ | Done | https://protubelssporting.atlassian.net/wiki/spaces/PTLS2/overview |
 | Slack or a similar team communication tool | ✅ | Done | https://app.slack.com/client/T0C77FJCQAZ/C0C7ARJ4P4N |
 | Miro or a similar diagramming tool | ✅ | Done | https://miro.com/app/board/uXjVEaJCz5c=/|
-| Figma or a similar mockup tool | ⚠️ | Confirm with the team. | |
-| A backlog with user stories and tasks | ⚠️ | Confirm with the team and provide a link. | |
-| Additional improvement | ⚠️ | Add an agreed team-process improvement, if applicable. | |
+| Figma or a similar mockup tool | ✅ | UI mockups of the main screens (catalog, video detail, login, registration, upload, profile, analytics, dark mode and mobile). | https://www.figma.com/design/b92Q2LD4MXNxC3ONcsXgQa/ProTube-%E2%80%93-UI-Mockups |
+| A backlog with user stories and tasks | ✅ | Product backlog and sprint backlogs on Trello; each feature card has its user story, acceptance criteria and a task checklist. | https://trello.com/b/pcpA2JGU/kanbanpractica |
+| Additional improvement: AI prompt traceability and protected `main` branch | ✅ | Approved AI prompts are stored and numbered in `prompts/` so every AI-assisted change can be traced; `main` is protected and changes reach it through pull requests validated by the CI pipeline. | [prompts/](../prompts/) |
 
 ## Repository evidence
 
