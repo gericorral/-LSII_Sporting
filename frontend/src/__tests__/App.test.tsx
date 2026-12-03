@@ -311,8 +311,13 @@ describe('App routes', () => {
 
     const darkModeButton = await screen.findByRole('button', { name: 'Turn on dark mode' });
     await waitFor(() => expect(darkModeButton).toBeEnabled());
+    expect(darkModeButton).toHaveAttribute('aria-pressed', 'false');
+    expect(darkModeButton.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(darkModeButton.textContent).toBe('');
+    expect(darkModeButton.children).toHaveLength(1);
     fireEvent.click(darkModeButton);
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Turn off dark mode' })).toBeInTheDocument());
+    const lightModeButton = await screen.findByRole('button', { name: 'Turn off dark mode' });
+    await waitFor(() => expect(lightModeButton).toHaveAttribute('aria-pressed', 'true'));
     expect(mockedAxios.put).toHaveBeenCalledWith(
       expect.stringContaining('/preferences/me'),
       { darkMode: true },

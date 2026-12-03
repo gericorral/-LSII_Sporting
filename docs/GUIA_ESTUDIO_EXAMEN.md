@@ -4,7 +4,30 @@
 > després de cada canvi de codi. No substitueix el codi: resumeix què fa
 > l'aplicació, quines peces es modifiquen i quines decisions s'han de saber justificar.
 
-**Última actualització:** 1 de desembre de 2026
+**Última actualització:** 3 de desembre de 2026
+
+### Refinament dels controls del catàleg
+
+El control de tema es presenta com un botó circular amb només la icona de lluna
+o sol; el nom accessible continua disponible per a tecnologies d'assistència.
+El selector d'idioma adopta un estil de càpsula, amb una fletxa personalitzada,
+mentre conserva el desplegable natiu i el canvi d'idioma existent. El camp de
+cerca i el botó blau arrodonit se separen visualment, amb estats hover i focus
+clars. Les proves confirmen que el control de tema no mostra text visible i que
+manté l'estat `aria-pressed`.
+
+### Refinament visual del catàleg
+
+La capçalera del catàleg en escriptori redueix l'espai buit entre el selector
+d'idioma i el contingut principal. Les targetes de vídeo destaquen sobre la
+superfície de la pàgina amb una vora subtil i una elevació suau en passar-hi el
+cursor, sense canviar les dades ni la navegació.
+
+El control del tema mostra una lluna quan el tema clar està actiu i un sol quan
+està activat el tema fosc. El nom accessible i l'estat `aria-pressed` continuen
+indicant l'acció i l'estat actuals; la preferència persistent del backend no
+canvia. La prova del catàleg verifica el canvi d'estat. La captura i l'enllaç al
+quality gate de SonarCloud queden també a `docs/DELIVERY.md`.
 
 ### Subscripcions d'usuaris
 

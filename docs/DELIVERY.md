@@ -78,7 +78,7 @@ The frontend is available at `http://localhost`; the backend API is available at
 
 | Feature | Done | Comments |
 |---|:---:|---|
-| Code quality tooling (SonarQube, ESLint, etc.) | ✅ | ESLint runs in CI; optional SonarCloud analysis is configured. |
+| Code quality tooling (SonarQube, ESLint, etc.) | ✅ | ESLint runs in CI; optional SonarCloud analysis is configured. [View the SonarCloud project](https://sonarcloud.io/summary/overall?id=gericorral_LSII_Sporting&branch=main). |
 | More than 90% test coverage | ✅ | Existing reports exceed 90% for backend instruction/branch coverage and frontend line/branch coverage. |
 | Static server for media (Cloudinary, AWS S3, etc.) | ❌ | Media files use a mounted local store; no external static-media service is configured. |
 | Caching system (Redis, Memcached, etc.) | ✅ | Caffeine provides in-process caching; Redis/Memcached is not used. |
@@ -89,6 +89,17 @@ The frontend is available at `http://localhost`; the backend API is available at
 | Kubernetes deployment | ❌ | No Kubernetes deployment configuration is present. |
 | Deploy app on a hyperscaler (AWS, Azure, GCP, etc.) | ❌ | No hyperscaler deployment is configured. |
 | Additional improvement: versioned database migrations | ✅ | Flyway manages PostgreSQL schema migrations. |
+
+### SonarCloud quality gate
+
+The [SonarCloud project summary](https://sonarcloud.io/summary/overall?id=gericorral_LSII_Sporting&branch=main)
+shows the overall code quality and current quality-gate evidence. The supplied
+screenshot reports a passed quality gate, no open security or reliability issues,
+96.1% coverage and 0.9% duplication.
+
+For the next lab code change and future delivery updates, keep this project link in
+this delivery file. Embed a screenshot only when its rendering in the delivery
+document has been verified.
 
 ### Agile
 

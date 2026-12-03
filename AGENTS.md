@@ -92,6 +92,7 @@ A change is done when:
 - Overall application coverage remains above 90% for both backend and frontend.
 - No secrets, credentials, generated media, or local environment files are committed.
 - Relevant documentation is updated when commands, configuration, or behavior changes.
+- For the next lab code change and future delivery updates, keep the SonarCloud project link in `docs/DELIVERY.md`; embed a quality-gate screenshot only after verifying that it renders in the delivery document.
 - The pull request has at least one human team approval and all Copilot review
   comments have been resolved.
 - All source-code comments must be written in English and should explain only
@@ -514,3 +515,18 @@ content in this file.
   form labels, username text and avatar initials now use light colors scoped to
   that panel, including when the overall site is in light mode. Documented in
   the Catalan study guide and Word export.
+- 2026-12-03: Refined the catalog header, theme toggle and video cards using the
+  approved `prompts/16-polish-responsive-frontend-design.md`; the desktop catalog
+  starts closer to the language selector, the theme button shows a moon or sun
+  icon while retaining its accessible label and pressed state, and video cards
+  gain a clearer surface and hover treatment. Added the SonarCloud project link
+  and quality-gate screenshot to `docs/DELIVERY.md`. Documented in the Catalan
+  study guide and Word export.
+- 2026-12-03: Refined the catalog controls using the approved
+  `prompts/16-polish-responsive-frontend-design.md`; the theme toggle now shows
+  only its accessible moon/sun icon, and the language selector and search control
+  use a coordinated pill and primary-button style. Documented in the Catalan
+  study guide and Word export.
+- 2026-12-03: Removed the SonarCloud screenshot from `docs/DELIVERY.md` after it
+  failed to render; the project link and reported quality metrics remain, and
+  future screenshots must be checked in the delivery document before embedding.
