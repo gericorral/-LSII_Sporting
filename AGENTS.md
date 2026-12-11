@@ -530,3 +530,8 @@ content in this file.
 - 2026-12-03: Removed the SonarCloud screenshot from `docs/DELIVERY.md` after it
   failed to render; the project link and reported quality metrics remain, and
   future screenshots must be checked in the delivery document before embedding.
+- 2026-12-11: Fixed the final E2E CI failure using the approved
+  `prompts/43-fix-qa-review-defects.md`; the header now reserves enough height for
+  the absolutely positioned logo, so it no longer overlaps the video-detail
+  return link. The existing Playwright flow covers the navigation and the fix is
+  documented in the Catalan study guide and Word export.

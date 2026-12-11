@@ -735,6 +735,7 @@ de textos llargs sense espais, el botó de subscripció al propi perfil i la rut
 | 30/11/2026 | Es reorganitza la capçalera del catàleg amb sessió iniciada. | Amb flexbox, cada acció del menú manté el text en una línia (`white-space: nowrap`) i el contenidor fa `flex-wrap`, de manera que quan no hi cap tot el menú baixa a una segona fila en lloc de comprimir les etiquetes. |
 | 30/11/2026 | El logo de ProTube torna a la pàgina d'inici. | El logo és un enllaç a `#`; la navegació per hash del frontend detecta el canvi i mostra el catàleg. L'enllaç té estat de focus visible per a teclat i el text alternatiu "ProTube home" com a nom accessible. |
 | 30/11/2026 | Es corregeixen el CI E2E i el quality gate de SonarCloud. | Quan el backend comença a validar el contingut dels fitxers, les proves E2E també han d'enviar un MP4 i un PNG reals (generats en memòria). La redirecció OAuth no ha d'incloure dades de la petició ni del proveïdor: només orígens configurats triats pel port i missatges fixos, per evitar redireccions obertes. Els catàlegs de traduccions es repeteixen per idioma i s'exclouen de la detecció de duplicats. |
+| 11/12/2026 | Es corregeix la superposició del logo amb l'enllaç de retorn del detall de vídeo. | La capçalera reserva una alçada mínima que conté el logo posicionat absolutament; així, el contingut principal comença després de la imatge i Playwright pot fer clic a l'enllaç sense que el logo intercepti l'acció. La prova E2E del recorregut autenticat cobreix aquest retorn al catàleg. |
 
 ## 8. Temes pendents
 
@@ -747,5 +748,4 @@ de textos llargs sense espais, el botó de subscripció al propi perfil i la rut
 - Persistència relacional dels vídeos pujats segons NFR-01.
 - Respostes i likes dels comentaris.
 - Analítiques del contingut propi.
-- Tests E2E dels recorreguts principals (implementats amb Playwright; cal executar-los en CI i en una instal·lació Docker local).
 - Docker Compose i configuració de producció.
