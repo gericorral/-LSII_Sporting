@@ -4,7 +4,30 @@
 > després de cada canvi de codi. No substitueix el codi: resumeix què fa
 > l'aplicació, quines peces es modifiquen i quines decisions s'han de saber justificar.
 
-**Última actualització:** 1 de desembre de 2026
+**Última actualització:** 3 de desembre de 2026
+
+### Refinament dels controls del catàleg
+
+El control de tema es presenta com un botó circular amb només la icona de lluna
+o sol; el nom accessible continua disponible per a tecnologies d'assistència.
+El selector d'idioma adopta un estil de càpsula, amb una fletxa personalitzada,
+mentre conserva el desplegable natiu i el canvi d'idioma existent. El camp de
+cerca i el botó blau arrodonit se separen visualment, amb estats hover i focus
+clars. Les proves confirmen que el control de tema no mostra text visible i que
+manté l'estat `aria-pressed`.
+
+### Refinament visual del catàleg
+
+La capçalera del catàleg en escriptori redueix l'espai buit entre el selector
+d'idioma i el contingut principal. Les targetes de vídeo destaquen sobre la
+superfície de la pàgina amb una vora subtil i una elevació suau en passar-hi el
+cursor, sense canviar les dades ni la navegació.
+
+El control del tema mostra una lluna quan el tema clar està actiu i un sol quan
+està activat el tema fosc. El nom accessible i l'estat `aria-pressed` continuen
+indicant l'acció i l'estat actuals; la preferència persistent del backend no
+canvia. La prova del catàleg verifica el canvi d'estat. La captura i l'enllaç al
+quality gate de SonarCloud queden també a `docs/DELIVERY.md`.
 
 ### Subscripcions d'usuaris
 
@@ -712,6 +735,7 @@ de textos llargs sense espais, el botó de subscripció al propi perfil i la rut
 | 30/11/2026 | Es reorganitza la capçalera del catàleg amb sessió iniciada. | Amb flexbox, cada acció del menú manté el text en una línia (`white-space: nowrap`) i el contenidor fa `flex-wrap`, de manera que quan no hi cap tot el menú baixa a una segona fila en lloc de comprimir les etiquetes. |
 | 30/11/2026 | El logo de ProTube torna a la pàgina d'inici. | El logo és un enllaç a `#`; la navegació per hash del frontend detecta el canvi i mostra el catàleg. L'enllaç té estat de focus visible per a teclat i el text alternatiu "ProTube home" com a nom accessible. |
 | 30/11/2026 | Es corregeixen el CI E2E i el quality gate de SonarCloud. | Quan el backend comença a validar el contingut dels fitxers, les proves E2E també han d'enviar un MP4 i un PNG reals (generats en memòria). La redirecció OAuth no ha d'incloure dades de la petició ni del proveïdor: només orígens configurats triats pel port i missatges fixos, per evitar redireccions obertes. Els catàlegs de traduccions es repeteixen per idioma i s'exclouen de la detecció de duplicats. |
+| 11/12/2026 | Es corregeix la superposició del logo amb l'enllaç de retorn del detall de vídeo. | La capçalera reserva una alçada mínima que conté el logo posicionat absolutament; així, el contingut principal comença després de la imatge i Playwright pot fer clic a l'enllaç sense que el logo intercepti l'acció. La prova E2E del recorregut autenticat cobreix aquest retorn al catàleg. |
 
 ## 8. Temes pendents
 
@@ -724,5 +748,4 @@ de textos llargs sense espais, el botó de subscripció al propi perfil i la rut
 - Persistència relacional dels vídeos pujats segons NFR-01.
 - Respostes i likes dels comentaris.
 - Analítiques del contingut propi.
-- Tests E2E dels recorreguts principals (implementats amb Playwright; cal executar-los en CI i en una instal·lació Docker local).
 - Docker Compose i configuració de producció.
